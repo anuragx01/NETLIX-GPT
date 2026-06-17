@@ -46,4 +46,3 @@ export default function useNowPlayingMovies() {
     };
   }, [dispatch, nowPlayingMovies]);
 }
-

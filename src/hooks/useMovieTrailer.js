@@ -9,7 +9,7 @@ const useMovieTrailer = (movieId) => {
 
   const getMovieVideos = useCallback(async () => {
     if (!movieId) return;
-    
+
     const data = await fetch(
       "https://api.themoviedb.org/3/movie/" +
         movieId +

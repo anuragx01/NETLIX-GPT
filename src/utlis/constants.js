@@ -5,11 +5,12 @@ export const LOGIN = "https://assets.nflxext.com/ffe/siteui/vlv3/cc73e7c7-7860-4
 export const IMG_CDN_URL = "https://image.tmdb.org/t/p/w500";
 
 export const API_OPTIONS = {
-  method: 'GET',
+  method: "GET",
   headers: {
-    accept: 'application/json',
-    Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI2ZDI4ZDM2NjRiNmQ2NThlZTM0Mzk4MWZjZDUwMTIyYSIsIm5iZiI6MTc3MTI2OTE0My40NDYsInN1YiI6IjY5OTM2YzE3ODBiYTA4ZWE4NDJhZjMxNCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.dPpnedrYb5jCFEYbuqH014kJOuNt6VNTYkhxefI0XHc'
-  }
+    accept: "application/json",
+    Authorization:
+      "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI2ZDI4ZDM2NjRiNmQ2NThlZTM0Mzk4MWZjZDUwMTIyYSIsIm5iZiI6MTc3MTI2OTE0My40NDYsInN1YiI6IjY5OTM2YzE3ODBiYTA4ZWE4NDJhZjMxNCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.dPpnedrYb5jCFEYbuqH014kJOuNt6VNTYkhxefI0XHc",
+  },
 };
 
 export const SUPPORTED_LANGUAGES = [

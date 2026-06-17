@@ -10,19 +10,24 @@ import GptSearch from "./GptSearch";
 
 const Browse = () => {
   const navigate = useNavigate();
-  const user = useSelector((store) => store.user);
+  const user = useSelector((store) => store.user.currentUser);
+  const authLoading = useSelector((store) => store.user.loading);
   const showGptSearch = useSelector((store) => store.gpt?.showGptSearch);
+  const nowPlayingMovies = useSelector(
+    (store) => store.movies?.nowPlayingMovies
+  );
+  const moviesError = useSelector((store) => store.movies?.error);
 
   useNowPlayingMovies();
   usePopularMovies();
 
   useEffect(() => {
-    if (!user) {
+    if (!authLoading && !user) {
       navigate("/");
     }
-  }, [user, navigate]);
+  }, [user, authLoading, navigate]);
 
-  if (!user) {
+  if (authLoading || !user) {
     return null;
   }
 
@@ -31,6 +36,17 @@ const Browse = () => {
       <Header />
       {showGptSearch ? (
         <GptSearch />
+      ) : moviesError ? (
+        <div className="pt-32 px-6 text-center">
+          <p className="text-red-400 text-lg">{moviesError}</p>
+          <p className="text-gray-400 mt-2">
+            Check your internet connection or try again later.
+          </p>
+        </div>
+      ) : !nowPlayingMovies ? (
+        <div className="pt-32 text-center text-white text-lg">
+          Loading movies...
+        </div>
       ) : (
         <>
           <MainContainer />
