@@ -8,8 +8,7 @@ export const API_OPTIONS = {
   method: "GET",
   headers: {
     accept: "application/json",
-    Authorization:
-      "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI2ZDI4ZDM2NjRiNmQ2NThlZTM0Mzk4MWZjZDUwMTIyYSIsIm5iZiI6MTc3MTI2OTE0My40NDYsInN1YiI6IjY5OTM2YzE3ODBiYTA4ZWE4NDJhZjMxNCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.dPpnedrYb5jCFEYbuqH014kJOuNt6VNTYkhxefI0XHc",
+    Authorization: `Bearer ${process.env.REACT_APP_TMDB_BEARER_TOKEN}`,
   },
 };
 
