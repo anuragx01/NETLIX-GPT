@@ -1,11 +1,11 @@
 
-import './App.css';
+import { Provider } from 'react-redux';
+import Body from './components/Body';
+import Appstore from './utlis/Appstore';
 
 function App() {
   return (
-   <div className="text-3xl font-bold text-green-800">
-      hello welcome kr rhe hai   
-   </div>
+   <Provider store = {Appstore}><Body/></Provider>
   );
 }
 
