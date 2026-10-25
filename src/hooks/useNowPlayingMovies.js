@@ -1,10 +1,7 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { API_OPTIONS } from "../utlis/constants";
+import { getNowPlayingMovies } from "../services/movieApi";
 import { addNowPlayingMovies, setMoviesError } from "../utlis/moviesSlice";
-
-const NOW_PLAYING_URL =
-  "https://api.themoviedb.org/3/movie/now_playing?page=1";
 
 export default function useNowPlayingMovies() {
   const dispatch = useDispatch();
@@ -20,17 +17,8 @@ export default function useNowPlayingMovies() {
 
     const fetchNowPlaying = async () => {
       try {
-        const res = await fetch(NOW_PLAYING_URL, {
-          ...API_OPTIONS,
-          signal: controller.signal,
-        });
-
-        if (!res.ok) {
-          throw new Error(`TMDB now_playing failed: ${res.status}`);
-        }
-
-        const json = await res.json();
-        dispatch(addNowPlayingMovies(json?.results ?? []));
+        const json = await getNowPlayingMovies(controller.signal);
+        dispatch(addNowPlayingMovies(json.results ?? []));
       } catch (e) {
         dispatch(setMoviesError(e?.message ?? "Failed to fetch now playing"));
       } finally {

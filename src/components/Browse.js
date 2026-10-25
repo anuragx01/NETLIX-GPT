@@ -32,16 +32,24 @@ const Browse = () => {
   }
 
   return (
-    <div>
+    <div className="min-h-screen bg-black text-white">
       <Header />
       {showGptSearch ? (
         <GptSearch />
       ) : moviesError ? (
-        <div className="pt-32 px-6 text-center">
-          <p className="text-red-400 text-lg">{moviesError}</p>
+        <div className="min-h-screen pt-32 px-6 text-center" role="alert">
+          <p className="text-red-400 text-lg">Could not load movies</p>
+          <p className="text-gray-300 mt-2">{moviesError}</p>
           <p className="text-gray-400 mt-2">
-            Check your internet connection or try again later.
+            Check that the API is running and TMDB is configured, then retry.
           </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="mt-5 rounded bg-red-600 px-5 py-2 font-semibold hover:bg-red-700"
+          >
+            Retry
+          </button>
         </div>
       ) : !nowPlayingMovies ? (
         <div className="pt-32 text-center text-white text-lg">

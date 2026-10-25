@@ -1,0 +1,14 @@
+[
+  {
+    "id": "228ab8924f5382c9118a03cdb27b7bf7",
+    "name": "anurag",
+    "email": "anurag121@gmail.com",
+    "password": "1905e12753e41de9ff72aaa93dea9056:7ada4862423c45ea47a97ed851534c6a72faa6d18e0df243ab39ebcb766e6e8d6e09c58398898fa33dca3f3cab4d62ed4f498edcc23eb5bfaffa8c3926097366",
+    "refreshSessions": [
+      {
+        "hash": "4f0dad6fdfb8e79b29b46fa56d60fd1c64e1a03c798f4672be28c7a47c4ddae9",
+        "expiresAt": 1795535101779
+      }
+    ]
+  }
+]

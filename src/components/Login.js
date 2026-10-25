@@ -75,7 +75,7 @@ const Login = () => {
         <img src={LOGIN} alt="login background" />
       </div>
       <form
-        onSubmit={(event) => event.preventDefault()}
+        onSubmit={(event) => { event.preventDefault(); if (!isSubmitting) void handleButtonClick(); }}
         className="w-3/12 absolute p-12 bg-black my-36 mx-auto right-0 left-0 bg-opacity-80"
       >
         <h1 className="text-white text-3xl font-bold mb-6">
@@ -84,21 +84,33 @@ const Login = () => {
         {!isSignInForm && (
           <input
             ref={name}
+            id="signup-name"
+            name="name"
             type="text"
+            autoComplete="name"
+            required
             placeholder="UserName"
             className="w-full p-4 mb-6 bg-gray-700 text-white rounded border border-gray-600 focus:outline-none focus:border-white"
           />
         )}
         <input
           ref={email}
+          id="auth-email"
+          name="email"
           type="email"
+          autoComplete="email"
+          required
           placeholder="Email Address"
           className="w-full p-4 mb-4 bg-gray-700 text-white rounded border border-gray-600 focus:outline-none focus:border-white"
         />
 
         <input
           ref={password}
+          id="auth-password"
+          name="password"
           type="password"
+          autoComplete={isSignInForm ? "current-password" : "new-password"}
+          required
           placeholder="Password"
           className="w-full p-4 mb-6 bg-gray-700 text-white rounded border border-gray-600 focus:outline-none focus:border-white"
         />
@@ -106,7 +118,7 @@ const Login = () => {
         <button
           disabled={isSubmitting}
           className="w-full p-4 bg-red-600 text-white font-semibold rounded hover:bg-red-700 disabled:opacity-60"
-          onClick={handleButtonClick}
+          type="submit"
         >
           {isSubmitting ? "Please wait..." : isSignInForm ? "Sign In" : "Sign Up"}
         </button>

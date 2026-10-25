@@ -1,6 +1,10 @@
-const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000/api";
+const API_BASE_URL =
+  process.env.NODE_ENV === "development"
+    ? "/api"
+    : process.env.REACT_APP_API_URL || "/api";
 
 let accessToken = localStorage.getItem("accessToken");
+let refreshPromise = null;
 
 export const setAccessToken = (token) => {
   accessToken = token;
@@ -14,20 +18,28 @@ export const setAccessToken = (token) => {
 
 export const getAccessToken = () => accessToken;
 
-const refreshAccessToken = async () => {
-  const response = await fetch(`${API_BASE_URL}/auth/refresh`, {
-    method: "POST",
-    credentials: "include",
-  });
+const refreshAccessToken = () => {
+  if (!refreshPromise) {
+    refreshPromise = (async () => {
+      const response = await fetch(`${API_BASE_URL}/auth/refresh`, {
+        method: "POST",
+        credentials: "include",
+      });
 
-  if (!response.ok) {
-    setAccessToken(null);
-    throw new Error("Session expired. Please login again.");
+      if (!response.ok) {
+        setAccessToken(null);
+        throw new Error("Session expired. Please login again.");
+      }
+
+      const data = await response.json();
+      setAccessToken(data.accessToken);
+      return data.accessToken;
+    })().finally(() => {
+      refreshPromise = null;
+    });
   }
 
-  const data = await response.json();
-  setAccessToken(data.accessToken);
-  return data.accessToken;
+  return refreshPromise;
 };
 
 export const apiRequest = async (path, options = {}, retry = true) => {

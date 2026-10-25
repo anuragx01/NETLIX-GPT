@@ -15,6 +15,7 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
+    "dev": "node scripts/dev.cjs",
     "start": "react-scripts start",
     "server:dev": "npm --prefix server run dev",
     "server:start": "npm --prefix server start",
@@ -23,6 +24,7 @@
     "eject": "react-scripts eject",
     "deploy": "npm run build && firebase deploy --only hosting"
   },
+  "proxy": "http://localhost:5000",
   "eslintConfig": {
     "extends": [
       "react-app",

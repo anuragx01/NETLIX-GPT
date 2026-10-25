@@ -1,9 +1,7 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { API_OPTIONS } from "../utlis/constants";
+import { getPopularMovies } from "../services/movieApi";
 import { addPopularMovies, setMoviesError } from "../utlis/moviesSlice";
-
-const POPULAR_URL = "https://api.themoviedb.org/3/movie/popular?page=1";
 
 export default function usePopularMovies() {
   const dispatch = useDispatch();
@@ -17,17 +15,8 @@ export default function usePopularMovies() {
 
     const fetchPopular = async () => {
       try {
-        const res = await fetch(POPULAR_URL, {
-          ...API_OPTIONS,
-          signal: controller.signal,
-        });
-
-        if (!res.ok) {
-          throw new Error(`TMDB popular failed: ${res.status}`);
-        }
-
-        const json = await res.json();
-        dispatch(addPopularMovies(json?.results ?? []));
+        const json = await getPopularMovies(controller.signal);
+        dispatch(addPopularMovies(json.results ?? []));
       } catch (e) {
         dispatch(setMoviesError(e?.message ?? "Failed to fetch popular"));
       } finally {

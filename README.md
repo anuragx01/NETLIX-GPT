@@ -1,70 +1,34 @@
-# Getting Started with Create React App
+# Netflix GPT
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React movie discovery app with a Node.js API for authentication, movie catalog access, and recommendations.
 
-## Available Scripts
+## Requirements
 
-In the project directory, you can run:
+- Node.js 20 or newer
+- npm
+- A TMDB API key or read access token for movie data
+- An OpenAI API key is optional. Without it, search returns TMDB results matching the entered request.
 
-### `npm start`
+## Configure
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Copy `.env.example` to `.env`, then add a TMDB credential. Keep provider credentials in server variables; never use a `REACT_APP_` prefix for secrets. `ACCESS_TOKEN_SECRET` should be a unique random value of at least 32 characters in production. Set `CLIENT_ORIGIN` to the deployed frontend origin and use HTTPS in production.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+User accounts are stored in `server/data/users.json` by default. Set `DATA_DIR` to a persistent, private directory when deploying. This file is created on first signup and is ignored by Git.
 
-### `npm test`
+## Run the full app
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```sh
+npm install
+npm run dev
+```
 
-### `npm run build`
+This starts the React frontend at http://localhost:3000 and the API at http://localhost:5000. Set `API_PORT` if the backend needs another port; `PORT` remains available to configure the frontend. `npm start` runs only the frontend; `npm run server:dev` runs only the API. For production, build the frontend with `npm run build` and run the API with `npm run server:start`.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The API health endpoint is `GET http://localhost:5000/api/health`. If TMDB is not configured, the API and frontend still start, and movie endpoints return a configuration error.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## API
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- `POST /api/auth/signup`, `POST /api/auth/login`, `POST /api/auth/logout`, `POST /api/auth/refresh`
+- `GET /api/profile/me`
+- `GET /api/movies/now-playing`, `GET /api/movies/popular`, `GET /api/movies/:id/videos`
+- `POST /api/ai/recommend` with `{ "prompt": "..." }`
